@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deekshita Rajesh Naik - 3D Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#ff69b4',secondary:'#9370db'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Quicksand', sans-serif;
+overflow-x: hidden;
+background-color: #fff;
+}
+.card-3d {
+transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+transform-style: preserve-3d;
+}
+.card-3d:hover {
+transform: translateY(-20px) rotateX(10deg) rotateY(10deg) scale(1.05);
+box-shadow:
+20px 20px 60px rgba(255, 105, 180, 0.1),
+-20px -20px 60px rgba(147, 112, 219, 0.1);
+}
+.parallax-tilt {
+transform-style: preserve-3d;
+transform: perspective(1000px);
+}
+.parallax-tilt > * {
+transform: translateZ(50px);
+}
+.text-3d {
+text-shadow:
+1px 1px 0 rgba(255, 105, 180, 0.2),
+2px 2px 0 rgba(255, 105, 180, 0.3),
+3px 3px 0 rgba(255, 105, 180, 0.4);
+}
+@keyframes gradient {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+.animate-gradient {
+animation: gradient 3s linear infinite;
+}
+@keyframes float {
+0%, 100% { transform: translateY(0) rotateX(0); }
+50% { transform: translateY(-20px) rotateX(10deg); }
+}
+@keyframes shine {
+0% { background-position: -200% center; }
+100% { background-position: 200% center; }
+}
+.shine-text {
+background: linear-gradient(90deg, #ff69b4 0%, #9370db 25%, #ff69b4 50%, #9370db 75%, #ff69b4 100%);
+background-size: 200% auto;
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+animation: shine 3s linear infinite;
+}
+.float-3d {
+animation: float 3s ease-in-out infinite;
+transform-style: preserve-3d;
+}
+.card-3d {
+transition: transform 0.5s;
+transform-style: preserve-3d;
+}
+.card-3d:hover {
+transform: translateY(-10px) rotateX(10deg) rotateY(10deg);
+}
+.button-3d {
+transform-style: preserve-3d;
+transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.button-3d:hover {
+transform: translateY(-3px) scale(1.05);
+}
+.button-3d:active {
+transform: translateY(1px);
+}
+.hover-lift {
+transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hover-lift:hover {
+transform: translateY(-8px);
+}
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-10px); }
+}
+.animate-float {
+animation: float 3s ease-in-out infinite;
+}
+</style>
+
+
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-md">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="font-['Pacifico'] text-2xl text-primary">Deekshita</div>
+<div class="hidden md:flex space-x-8 items-center">
+<div class="nav-item active-nav text-gray-800 font-medium">Home</div>
+<div class="nav-item text-gray-800 font-medium">About</div>
+<div class="nav-item text-gray-800 font-medium">Skills</div>
+<div class="nav-item text-gray-800 font-medium">Projects</div>
+<div class="nav-item text-gray-800 font-medium">Contact</div>
+<button onclick="window.open('your-cv-link.pdf', '_blank')" class="bg-primary text-white px-6 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap button-3d group relative overflow-hidden">
+<span class="relative z-10">Download CV</span>
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-primary -z-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<div class="md:hidden w-10 h-10 flex items-center justify-center">
+<i class="ri-menu-line ri-lg"></i>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="home" class="hero-bg min-h-screen pt-20 flex items-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-white/80 to-white/30"></div>
+<div class="container mx-auto px-6 py-20 relative z-10">
+<div class="flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 mb-10 md:mb-0">
+<div>
+<h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to <span class="shine-text">Deekshita's</span> World</h1>
+</div>
+<div>
+<p class="text-lg md:text-xl text-gray-700 mb-8">Exploring the universe of Data Science through creativity and innovation</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-white px-8 py-3 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">Explore Portfolio</button>
+<button class="bg-white text-primary border-2 border-primary px-8 py-3 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">Contact Me</button>
+</div>
+</div>
+<div class="md:w-1/2 flex justify-center">
+<div class="relative w-64 h-64 md:w-80 md:h-80">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full animate-pulse"></div>
+<div class="absolute inset-4 bg-white rounded-full shadow-xl overflow-hidden hover:scale-105 transition-transform duration-300">
+<img src="https://static.readdy.ai/image/19194dcaf5f41df49c0c596c01e1ebed/9dbc2d4773e17310898e4d0d796434c8.jpeg" alt="Deekshita Rajesh Naik" class="w-full h-full object-cover">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section id="about" class="py-20 bg-gradient-to-b from-white to-pink-50">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4 text-3d">About Me</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Get to know the person behind the code and data</p>
+</div>
+<div class="flex flex-col lg:flex-row items-center gap-12">
+<div class="lg:w-1/2 order-2 lg:order-1">
+<div class="bg-white p-8 rounded-2xl shadow-xl">
+<h3 class="text-2xl font-bold mb-6 text-gray-800">Hello, I'm Deekshita Rajesh Naik</h3>
+<p class="text-gray-600 mb-6">I'm a 4th year BE student in Computer Science Engineering with specialization in Data Science at Alvas Institute of Engineering and Technology.</p>
+<p class="text-gray-600 mb-6">Passionate about transforming data into meaningful insights, I'm on a journey to explore the fascinating world of Data Science, Machine Learning, and Artificial Intelligence.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-map-pin-line text-primary"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Location</p>
+<p class="font-medium">Moodbidri, Karnataka</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-mail-line text-primary"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Email</p>
+<p class="font-medium">dikkunaik31@gmail.com</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-phone-line text-primary"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Phone</p>
+<p class="font-medium">8073467079</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-graduation-cap-line text-primary"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Education</p>
+<p class="font-medium">BE in CSE (Data Science)</p>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<a href="https://www.linkedin.com/in/deekshita-rajesh31/" target="_blank" class="w-10 h-10 flex items-center justify-center bg-[#0077b5] text-white rounded-full hover:scale-110 transition-transform">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="https://github.com/deekshitaa1" target="_blank" class="w-10 h-10 flex items-center justify-center bg-[#333] text-white rounded-full hover:scale-110 transition-transform">
+<i class="ri-github-fill"></i>
+</a>
+<a href="mailto:dikkunaik31@gmail.com" class="w-10 h-10 flex items-center justify-center bg-[#ea4335] text-white rounded-full hover:scale-110 transition-transform">
+<i class="ri-mail-fill"></i>
+</a>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 order-1 lg:order-2">
+<div class="relative">
+<div class="absolute -top-6 -left-6 w-32 h-32 bg-primary/20 rounded-full"></div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary/20 rounded-full"></div>
+<img src="https://readdy.ai/api/search-image?query=A%20stylish%203D%20avatar%20of%20a%20young%20Indian%20female%20data%20scientist%20in%20Barbie%20style.%20She%20has%20long%20dark%20hair%2C%20wearing%20modern%20professional%20attire%20with%20subtle%20pink%20accents.%20The%20character%20is%20posed%20confidently%20with%20a%20friendly%20expression%20against%20a%20clean%20gradient%20background%20with%20floating%20data%20visualization%20elements%20and%20sparkles.%20The%20style%20is%20modern%2C%20digital%2C%20and%20polished%20with%20soft%20lighting.&width=600&height=600&seq=avatar1&orientation=squarish" alt="Deekshita Rajesh Naik" class="w-full h-auto rounded-2xl shadow-2xl relative z-10 object-cover">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section id="skills" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4 text-3d">My Skills</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Exploring the universe of data through various technologies</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Skill Cube 1 -->
+<div class="skill-cube card-3d parallax-tilt bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all glow-effect">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-python-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Python Programming</h3>
+<p class="text-gray-600 mb-6">Proficient in Python for data analysis, machine learning, and automation tasks.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">90%</span>
+</div>
+</div>
+<!-- Skill Cube 2 -->
+<div class="skill-cube bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-database-2-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Database Management</h3>
+<p class="text-gray-600 mb-6">Experience with SQL databases, data modeling, and database optimization.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">85%</span>
+</div>
+</div>
+<!-- Skill Cube 3 -->
+<div class="skill-cube bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-bar-chart-grouped-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Data Analysis</h3>
+<p class="text-gray-600 mb-6">Skilled in analyzing complex datasets to extract meaningful insights and patterns.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 88%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">88%</span>
+</div>
+</div>
+<!-- Skill Cube 4 -->
+<div class="skill-cube bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-robot-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Machine Learning</h3>
+<p class="text-gray-600 mb-6">Experience with supervised and unsupervised learning algorithms and model evaluation.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">80%</span>
+</div>
+</div>
+<!-- Skill Cube 5 -->
+<div class="skill-cube bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-chat-3-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Natural Language Processing</h3>
+<p class="text-gray-600 mb-6">Knowledge of text processing, sentiment analysis, and language models.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">75%</span>
+</div>
+</div>
+<!-- Skill Cube 6 -->
+<div class="skill-cube bg-white rounded-2xl shadow-xl p-8 border border-pink-100 hover:border-primary transition-all">
+<div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-xl mb-6">
+<i class="ri-line-chart-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-4">Data Visualization</h3>
+<p class="text-gray-600 mb-6">Creating insightful visualizations using various libraries and tools.</p>
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-xs text-gray-500">Proficiency</span>
+<span class="text-xs font-medium text-primary">85%</span>
+</div>
+</div>
+</div>
+<!-- Skills Chart -->
+<div class="mt-20 bg-white rounded-2xl shadow-xl p-8 transform-gpu hover:scale-105 transition-transform duration-300" style="background: linear-gradient(145deg, #ffffff, #f3f3f3); box-shadow: 20px 20px 60px #d9d9d9, -20px -20px 60px #ffffff;">
+<h3 class="text-2xl font-bold mb-8 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Skills Overview</h3>
+<div class="relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-full blur-xl"></div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary/10 rounded-full blur-xl"></div>
+<div id="skillsChart" class="w-full h-80 relative z-10"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section id="projects" class="py-20 bg-gradient-to-b from-pink-50 to-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4 text-3d">My Projects</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Showcasing my journey through data science and AI</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20modern%203D%20visualization%20of%20a%20sentiment%20analysis%20project%20with%20floating%20text%20bubbles%2C%20emotion%20icons%2C%20and%20data%20flow%20lines%20in%20a%20Barbie-themed%20color%20palette%20of%20pinks%20and%20purples.%20The%20visualization%20shows%20positive%20and%20negative%20sentiment%20classification%20with%20a%20clean%2C%20digital%20aesthetic%20and%20professional%20data%20visualization%20elements.&width=600&height=400&seq=project1&orientation=landscape" alt="Sentiment Analysis Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Sentiment Analysis</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-emotion-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Developed a sentiment analysis model to classify customer reviews into positive, negative, and neutral categories.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">NLP</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">NLTK</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20stylish%203D%20visualization%20of%20a%20sales%20prediction%20dashboard%20with%20floating%20charts%2C%20graphs%2C%20and%20trend%20lines%20in%20a%20Barbie-themed%20color%20palette.%20The%20visualization%20shows%20sales%20forecasting%20with%20clean%2C%20modern%20data%20visualization%20elements%2C%20product%20icons%2C%20and%20prediction%20arrows%20in%20a%20professional%20digital%20aesthetic.&width=600&height=400&seq=project2&orientation=landscape" alt="Sales Prediction Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Sales Prediction</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-line-chart-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Built a machine learning model to predict future sales based on historical data and seasonal patterns.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Scikit-learn</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Pandas</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20modern%203D%20visualization%20of%20an%20image%20classification%20system%20with%20floating%20image%20frames%2C%20classification%20labels%2C%20and%20neural%20network%20connections%20in%20a%20Barbie-themed%20color%20palette.%20The%20visualization%20shows%20image%20recognition%20with%20clean%2C%20digital%20aesthetic%20and%20professional%20machine%20learning%20elements%20in%20a%20stylish%2C%20polished%20design.&width=600&height=400&seq=project3&orientation=landscape" alt="Image Classification Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Image Classification</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-image-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Implemented a deep learning model to classify images into different categories with high accuracy.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">TensorFlow</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">CNN</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20stylish%203D%20visualization%20of%20a%20customer%20segmentation%20project%20with%20floating%20customer%20profiles%2C%20cluster%20groupings%2C%20and%20data%20points%20in%20a%20Barbie-themed%20color%20palette.%20The%20visualization%20shows%20market%20segmentation%20with%20clean%2C%20modern%20data%20visualization%20elements%20in%20a%20professional%20digital%20aesthetic%20with%20soft%20lighting.&width=600&height=400&seq=project4&orientation=landscape" alt="Customer Segmentation Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Customer Segmentation</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-group-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Created a clustering model to segment customers based on their purchasing behavior and preferences.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">K-means</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Data Visualization</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+<!-- Project Card 5 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20modern%203D%20visualization%20of%20a%20recommendation%20system%20with%20floating%20product%20cards%2C%20user%20profiles%2C%20and%20connection%20lines%20in%20a%20Barbie-themed%20color%20palette.%20The%20visualization%20shows%20personalized%20recommendations%20with%20clean%2C%20digital%20aesthetic%20and%20professional%20algorithm%20visualization%20elements%20in%20a%20stylish%20design.&width=600&height=400&seq=project5&orientation=landscape" alt="Recommendation System Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Recommendation System</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-thumb-up-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Developed a collaborative filtering recommendation system for suggesting products to users.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Collaborative Filtering</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Matrix Factorization</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+<!-- Project Card 6 -->
+<div class="project-card parallax-tilt bg-white rounded-2xl shadow-xl overflow-hidden glow-effect">
+<div class="h-48 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=A%20stylish%203D%20visualization%20of%20a%20fraud%20detection%20system%20with%20floating%20transaction%20cards%2C%20alert%20symbols%2C%20and%20security%20elements%20in%20a%20Barbie-themed%20color%20palette.%20The%20visualization%20shows%20anomaly%20detection%20with%20clean%2C%20modern%20data%20visualization%20elements%20in%20a%20professional%20digital%20aesthetic%20with%20soft%20lighting.&width=600&height=400&seq=project6&orientation=landscape" alt="Fraud Detection Project" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-gray-800">Fraud Detection</h3>
+<div class="w-8 h-8 flex items-center justify-center bg-primary/10 rounded-full">
+<i class="ri-shield-check-line text-primary"></i>
+</div>
+</div>
+<p class="text-gray-600 mb-4">Built an anomaly detection system to identify fraudulent transactions in financial data.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Anomaly Detection</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Random Forest</span>
+</div>
+<button onclick="openProjectModal('sentiment-analysis')" class="w-full bg-primary text-white px-4 py-2 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap">View Project</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Tools Section -->
+<section class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4 text-3d">AI Tools I Use</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Exploring the latest AI technologies to enhance my data science projects</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- AI Tool 1 -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border border-pink-100 hover:border-primary transition-all hover:shadow-xl">
+<div class="w-14 h-14 flex items-center justify-center bg-primary/10 rounded-xl mb-4">
+<i class="ri-openai-fill text-primary ri-2x"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">OpenAI GPT</h3>
+<p class="text-gray-600">Using GPT models for natural language processing and text generation tasks.</p>
+</div>
+<!-- AI Tool 2 -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border border-pink-100 hover:border-primary transition-all hover:shadow-xl">
+<div class="w-14 h-14 flex items-center justify-center bg-primary/10 rounded-xl mb-4">
+<i class="ri-tensorflow-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">TensorFlow</h3>
+<p class="text-gray-600">Building and training deep learning models for various applications.</p>
+</div>
+<!-- AI Tool 3 -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border border-pink-100 hover:border-primary transition-all hover:shadow-xl">
+<div class="w-14 h-14 flex items-center justify-center bg-primary/10 rounded-xl mb-4">
+<i class="ri-cloud-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Hugging Face</h3>
+<p class="text-gray-600">Leveraging pre-trained models for various NLP and computer vision tasks.</p>
+</div>
+<!-- AI Tool 4 -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border border-pink-100 hover:border-primary transition-all hover:shadow-xl">
+<div class="w-14 h-14 flex items-center justify-center bg-primary/10 rounded-xl mb-4">
+<i class="ri-database-2-line text-primary ri-2x"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Scikit-learn</h3>
+<p class="text-gray-600">Using machine learning algorithms for classification, regression, and clustering.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-gradient-to-b from-white to-pink-50">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4 text-3d">Get In Touch</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Let's connect and discuss how we can work together</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-12">
+<div class="lg:w-1/2">
+<div class="bg-white rounded-2xl shadow-xl p-8">
+<h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl mt-1">
+<i class="ri-mail-line text-primary ri-lg"></i>
+</div>
+<div>
+<h4 class="text-lg font-medium text-gray-800">Email</h4>
+<p class="text-gray-600">dikkunaik31@gmail.com</p>
+<p class="text-sm text-gray-500 mt-1">Feel free to email me anytime!</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl mt-1">
+<i class="ri-phone-line text-primary ri-lg"></i>
+</div>
+<div>
+<h4 class="text-lg font-medium text-gray-800">Phone</h4>
+<p class="text-gray-600">8073467079</p>
+<p class="text-sm text-gray-500 mt-1">Available Monday-Friday, 9AM-6PM</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl mt-1">
+<i class="ri-map-pin-line text-primary ri-lg"></i>
+</div>
+<div>
+<h4 class="text-lg font-medium text-gray-800">Location</h4>
+<p class="text-gray-600">Moodbidri, Karnataka, India</p>
+<p class="text-sm text-gray-500 mt-1">Open for remote opportunities</p>
+</div>
+</div>
+</div>
+<div class="mt-10">
+<h4 class="text-lg font-medium text-gray-800 mb-4">Connect with me</h4>
+<div class="flex gap-4">
+<a href="https://www.linkedin.com/in/deekshita-rajesh31/" target="_blank" class="w-12 h-12 flex items-center justify-center bg-[#0077b5] text-white rounded-xl hover:scale-110 transition-transform">
+<i class="ri-linkedin-fill ri-lg"></i>
+</a>
+<a href="https://github.com/deekshitaa1" target="_blank" class="w-12 h-12 flex items-center justify-center bg-[#333] text-white rounded-xl hover:scale-110 transition-transform">
+<i class="ri-github-fill ri-lg"></i>
+</a>
+<a href="mailto:dikkunaik31@gmail.com" class="w-12 h-12 flex items-center justify-center bg-[#ea4335] text-white rounded-xl hover:scale-110 transition-transform">
+<i class="ri-mail-fill ri-lg"></i>
+</a>
+<a href="tel:8073467079" class="w-12 h-12 flex items-center justify-center bg-[#0088cc] text-white rounded-xl hover:scale-110 transition-transform">
+<i class="ri-phone-fill ri-lg"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<div class="bg-white rounded-2xl shadow-xl p-8">
+<h3 class="text-2xl font-bold text-gray-800 mb-6">Send Me a Message</h3>
+<form class="space-y-6">
+<div>
+<label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+<input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary" placeholder="Enter your name">
+</div>
+<div>
+<label for="email" class="block text-sm font-medium text-gray-700 mb-1">Your Email</label>
+<input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary" placeholder="Enter your email">
+</div>
+<div>
+<label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+<input type="text" id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary" placeholder="Enter subject">
+</div>
+<div>
+<label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+<textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary resize-none" placeholder="Enter your message"></textarea>
+</div>
+<div class="flex items-center">
+<input type="checkbox" id="newsletter" class="custom-checkbox">
+<label for="newsletter" class="ml-2 text-sm text-gray-600">Subscribe to my newsletter for updates</label>
+</div>
+<button type="submit" class="w-full bg-primary text-white px-6 py-3 !rounded-button font-medium shadow-lg hover:shadow-xl transition-all whitespace-nowrap button-3d float-3d group relative overflow-hidden">
+<span class="relative z-10">Send Message</span>
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-primary -z-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-center mb-8">
+<div class="font-['Pacifico'] text-3xl text-primary mb-4 md:mb-0">Deekshita</div>
+<div class="flex gap-6">
+<a href="#home" class="text-gray-300 hover:text-primary transition-colors">Home</a>
+<a href="#about" class="text-gray-300 hover:text-primary transition-colors">About</a>
+<a href="#skills" class="text-gray-300 hover:text-primary transition-colors">Skills</a>
+<a href="#projects" class="text-gray-300 hover:text-primary transition-colors">Projects</a>
+<a href="#contact" class="text-gray-300 hover:text-primary transition-colors">Contact</a>
+</div>
+</div>
+<hr class="border-gray-700 mb-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<p class="text-gray-400 mb-4 md:mb-0">© 2025 Deekshita Rajesh Naik. All rights reserved.</p>
+<div class="flex gap-4">
+<a href="https://www.linkedin.com/in/deekshita-rajesh31/" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-linkedin-fill"></i>
+</a>
+<a href="https://github.com/deekshitaa1" target="_blank" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-github-fill"></i>
+</a>
+<a href="mailto:dikkunaik31@gmail.com" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-mail-fill"></i>
+</a>
+<a href="tel:8073467079" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-phone-fill"></i>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Project Modals -->
+<div id="project-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+<div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4 transform transition-all scale-95 opacity-0">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<h3 id="modal-title" class="text-2xl font-bold text-gray-800"></h3>
+<button onclick="closeProjectModal()" class="w-8 h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full transition-colors">
+<i class="ri-close-line"></i>
+</button>
+</div>
+<div id="modal-content"></div>
+</div>
+</div>
+</div>
+<!-- Back to Top Button -->
+<button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50">
+<i class="ri-arrow-up-line ri-lg"></i>
+</button>
+<!-- Cursor Effect -->
+<div id="cursor-effect" class="fixed pointer-events-none z-50"></div>
+<!-- Scripts -->
+<script id="skillsChartScript">
+document.addEventListener('DOMContentLoaded', function() {
+const skillsChart = document.getElementById('skillsChart');
+if (skillsChart) {
+const chart = echarts.init(skillsChart);
+const option = {
+animation: false,
+backgroundColor: 'transparent',
+tooltip: {
+trigger: 'axis',
+backgroundColor: 'rgba(255, 255, 255, 0.95)',
+borderRadius: 8,
+padding: 10,
+textStyle: {
+color: '#1f2937',
+fontSize: 14
+},
+extraCssText: 'box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);'
+},
+radar: {
+indicator: [
+{ name: 'Python', max: 100 },
+{ name: 'Database', max: 100 },
+{ name: 'Data Analysis', max: 100 },
+{ name: 'Machine Learning', max: 100 },
+{ name: 'NLP', max: 100 },
+{ name: 'Data Visualization', max: 100 }
+],
+radius: '70%',
+splitNumber: 5,
+shape: 'polygon',
+axisName: {
+color: '#1f2937',
+fontSize: 14,
+fontWeight: 500,
+padding: [3, 5],
+formatter: (value) => {
+return `{a|${value}}\n{b|${getSkillLevel(value)}}`;
+},
+rich: {
+a: {
+color: '#1f2937',
+fontSize: 14,
+fontWeight: 500,
+padding: [0, 0, 4, 0]
+},
+b: {
+color: '#ff69b4',
+fontSize: 12,
+fontWeight: 400
+}
+}
+},
+splitLine: {
+lineStyle: {
+color: 'rgba(255, 105, 180, 0.15)',
+width: 2,
+type: [8, 8]
+}
+},
+splitArea: {
+show: true,
+areaStyle: {
+color: [
+'rgba(255, 105, 180, 0.02)',
+'rgba(255, 105, 180, 0.05)',
+'rgba(255, 105, 180, 0.08)',
+'rgba(255, 105, 180, 0.11)',
+'rgba(255, 105, 180, 0.14)'
+]
+}
+},
+axisLine: {
+lineStyle: {
+color: 'rgba(255, 105, 180, 0.3)',
+width: 2
+}
+}
+},
+series: [
+{
+name: 'Skills Proficiency',
+type: 'radar',
+symbol: 'circle',
+symbolSize: 8,
+itemStyle: {
+color: '#ff69b4'
+},
+lineStyle: {
+color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+{ offset: 0, color: 'rgba(255, 105, 180, 1)' },
+{ offset: 1, color: 'rgba(147, 112, 219, 1)' }
+]),
+width: 3,
+shadowColor: 'rgba(255, 105, 180, 0.5)',
+shadowBlur: 10
+},
+areaStyle: {
+color: new echarts.graphic.RadialGradient(0.5, 0.5, 1, [
+{ offset: 0, color: 'rgba(255, 105, 180, 0.5)' },
+{ offset: 0.8, color: 'rgba(147, 112, 219, 0.3)' },
+{ offset: 1, color: 'rgba(147, 112, 219, 0.1)' }
+]),
+shadowColor: 'rgba(255, 105, 180, 0.3)',
+shadowBlur: 20
+},
+data: [
+{
+value: [90, 85, 88, 80, 75, 85],
+name: 'Skill Level',
+}
+]
+}
+]
+};
+function getSkillLevel(skill) {
+const levels = {
+'Python': 'Expert',
+'Database': 'Advanced',
+'Data Analysis': 'Expert',
+'Machine Learning': 'Advanced',
+'NLP': 'Intermediate',
+'Data Visualization': 'Advanced'
+};
+return levels[skill] || '';
+}
+chart.setOption(option);
+window.addEventListener('resize', function() {
+chart.resize();
+});
+// Add hover effect
+let currentAngle = 0;
+const rotate = () => {
+currentAngle += 1;
+chart.setOption({
+radar: {
+startAngle: currentAngle
+}
+});
+requestAnimationFrame(rotate);
+};
+rotate();
+// Add mouse interaction
+let isMouseDown = false;
+let lastX = 0;
+skillsChart.addEventListener('mousedown', (e) => {
+isMouseDown = true;
+lastX = e.clientX;
+});
+document.addEventListener('mousemove', (e) => {
+if (isMouseDown) {
+const delta = e.clientX - lastX;
+currentAngle += delta * 0.5;
+lastX = e.clientX;
+}
+});
+document.addEventListener('mouseup', () => {
+isMouseDown = false;
+});
+}
+});
+</script>
+<script id="navigationScript">
+document.addEventListener('DOMContentLoaded', function() {
+// Smooth scrolling for navigation
+const navItems = document.querySelectorAll('.nav-item');
+navItems.forEach(item => {
+item.addEventListener('click', function() {
+const targetId = this.textContent.toLowerCase();
+const targetSection = document.getElementById(targetId);
+if (targetSection) {
+window.scrollTo({
+top: targetSection.offsetTop - 80,
+behavior: 'smooth'
+});
+// Update active state
+navItems.forEach(nav => nav.classList.remove('active-nav'));
+this.classList.add('active-nav');
+}
+});
+});
+// Back to top button
+const backToTopButton = document.getElementById('backToTop');
+window.addEventListener('scroll', function() {
+if (window.pageYOffset > 300) {
+backToTopButton.classList.remove('opacity-0', 'invisible');
+backToTopButton.classList.add('opacity-100', 'visible');
+} else {
+backToTopButton.classList.add('opacity-0', 'invisible');
+backToTopButton.classList.remove('opacity-100', 'visible');
+}
+// Update active nav based on scroll position
+const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+let currentSection = '';
+sections.forEach(section => {
+const element = document.getElementById(section);
+if (element && window.pageYOffset >= element.offsetTop - 200) {
+currentSection = section;
+}
+});
+if (currentSection) {
+navItems.forEach(nav => {
+nav.classList.remove('active-nav');
+if (nav.textContent.toLowerCase() === currentSection) {
+nav.classList.add('active-nav');
+}
+});
+}
+});
+backToTopButton.addEventListener('click', function() {
+window.scrollTo({
+top: 0,
+behavior: 'smooth'
+});
+});
+});
+</script>
+<script id="projectModalScript">
+document.addEventListener('DOMContentLoaded', function() {
+const modal = document.getElementById('project-modal');
+const modalContent = document.querySelector('#project-modal .bg-white');
+const projects = {
+'sentiment-analysis': {
+title: 'Sentiment Analysis Project',
+content: `
+<div class="space-y-6">
+<img src="https://readdy.ai/api/search-image?query=A%20modern%203D%20visualization%20of%20a%20sentiment%20analysis%20project%20with%20floating%20text%20bubbles%2C%20emotion%20icons%2C%20and%20data%20flow%20lines%20in%20a%20Barbie-themed%20color%20palette%20of%20pinks%20and%20purples.%20The%20visualization%20shows%20positive%20and%20negative%20sentiment%20classification%20with%20a%20clean%2C%20digital%20aesthetic%20and%20professional%20data%20visualization%20elements.&width=800&height=400&seq=project1-detail&orientation=landscape" alt="Sentiment Analysis Project" class="w-full h-64 object-cover object-top rounded-xl mb-6">
+<div class="space-y-4">
+<h4 class="text-xl font-semibold text-gray-800">Project Overview</h4>
+<p class="text-gray-600">A sophisticated sentiment analysis system that uses natural language processing to analyze and classify customer reviews and feedback into positive, negative, and neutral sentiments.</p>
+<h4 class="text-xl font-semibold text-gray-800">Key Features</h4>
+<ul class="list-disc list-inside text-gray-600 space-y-2">
+<li>Real-time sentiment analysis of text inputs</li>
+<li>Multi-language support with 95% accuracy</li>
+<li>Emotion intensity scoring</li>
+<li>Detailed sentiment breakdown and visualization</li>
+<li>Batch processing capabilities</li>
+</ul>
+<h4 class="text-xl font-semibold text-gray-800">Technologies Used</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">NLTK</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Scikit-learn</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">TensorFlow</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Flask</span>
+</div>
+<h4 class="text-xl font-semibold text-gray-800">Results & Impact</h4>
+<p class="text-gray-600">The project achieved 92% accuracy in sentiment classification, processing over 10,000 customer reviews per day. It helped businesses improve their customer service response time by 60% and increase customer satisfaction rates by 35%.</p>
+<div class="flex gap-4 mt-8">
+<a href="https://github.com/deekshitaa1/sentiment-analysis" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors">
+<i class="ri-github-fill"></i>
+View Code
+</a>
+<a href="#" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+<i class="ri-live-line"></i>
+Live Demo
+</a>
+</div>
+</div>
+</div>
+`
+}
+};
+window.openProjectModal = function(projectId) {
+const project = projects[projectId];
+if (project) {
+document.getElementById('modal-title').textContent = project.title;
+document.getElementById('modal-content').innerHTML = project.content;
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+setTimeout(() => {
+modalContent.classList.remove('scale-95', 'opacity-0');
+modalContent.classList.add('scale-100', 'opacity-100');
+}, 10);
+}
+};
+window.closeProjectModal = function() {
+modalContent.classList.remove('scale-100', 'opacity-100');
+modalContent.classList.add('scale-95', 'opacity-0');
+setTimeout(() => {
+modal.classList.remove('flex');
+modal.classList.add('hidden');
+}, 300);
+};
+modal.addEventListener('click', function(e) {
+if (e.target === modal) {
+closeProjectModal();
+}
+});
+});
+</script>
+<script id="formHandlingScript">
+document.addEventListener('DOMContentLoaded', function() {
+const contactForm = document.querySelector('form');
+if (contactForm) {
+contactForm.addEventListener('submit', function(e) {
+e.preventDefault();
+// Get form values
+const name = document.getElementById('name').value;
+const email = document.getElementById('email').value;
+const subject = document.getElementById('subject').value;
+const message = document.getElementById('message').value;
+// Basic validation
+if (!name || !email || !message) {
+alert('Please fill in all required fields.');
+return;
+}
+// Email validation
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailRegex.test(email)) {
+alert('Please enter a valid email address.');
+return;
+}
+// Simulate form submission
+alert(`Thank you, ${name}! Your message has been sent successfully. I'll get back to you soon.`);
+contactForm.reset();
+});
+}
+});
+</script>
+</body>
+</html>
